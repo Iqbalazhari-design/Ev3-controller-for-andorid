@@ -1,0 +1,59 @@
+name: Build APK
+
+on:
+  push:
+    branches-ignore: [apk]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        run: |
+          chmod +x ./gradlew
+          ./gradlew assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log; exit ${PIPESTATUS[0]}
+
+      - name: Save build log on failure
+        if: failure()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          mkdir -p /tmp/out && cp build.log /tmp/out/ || true
+          git checkout --orphan apk-log
+          git rm -rf . > /dev/null
+          cp /tmp/out/build.log .
+          git add build.log
+          git commit -m "Build log ${GITHUB_SHA::7}"
+          git push -f origin apk-log
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: EV3Remote-apk
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Publish APK to 'apk' branch
+        run: |
+          mkdir -p /tmp/out && cp app/build/outputs/apk/debug/app-debug.apk /tmp/out/EV3Remote.apk
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan apk
+          git rm -rf . > /dev/null
+          cp /tmp/out/EV3Remote.apk .
+          git add EV3Remote.apk
+          git commit -m "APK from ${GITHUB_SHA::7}"
+          git push -f origin apk

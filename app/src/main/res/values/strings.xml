@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EV3 Remote</string>
+    <string name="settings">Pengaturan</string>
+    <string name="connect">Hubungkan</string>
+    <string name="disconnect">Putuskan</string>
+    <string name="left_motor_label">Kiri:</string>
+    <string name="right_motor_label">Kanan:</string>
+    <string name="none">-</string>
+
+    <string name="status_not_configured">Belum ada EV3 dipilih. Buka Pengaturan.</string>
+    <string name="status_disconnected">Tidak terhubung</string>
+    <string name="status_connecting">Menghubungkan ke %s…</string>
+    <string name="status_connected">Terhubung: %s</string>
+    <string name="status_failed">Gagal terhubung. Pastikan EV3 menyala dan Bluetooth EV3 aktif.</string>
+
+    <string name="bluetooth_not_supported">Perangkat ini tidak punya Bluetooth</string>
+    <string name="bluetooth_permission_needed">Izin \"Perangkat di sekitar\" dibutuhkan agar bisa terhubung ke EV3.</string>
+    <string name="bluetooth_off">Bluetooth mati. Nyalakan Bluetooth dulu.</string>
+    <string name="no_paired_devices">Belum ada perangkat yang di-pair. Pair EV3 dulu lewat Pengaturan Bluetooth HP.</string>
+    <string name="open_bt_settings">Buka Pengaturan Bluetooth</string>
+
+    <string name="settings_title">Pengaturan Kontroler</string>
+    <string name="settings_bluetooth_device">Perangkat EV3</string>
+    <string name="settings_left_motor">Motor Kiri</string>
+    <string name="settings_right_motor">Motor Kanan</string>
+    <string name="settings_reverse">Balik</string>
+    <string name="settings_slider_1">Slider 1</string>
+    <string name="settings_slider_2">Slider 2</string>
+    <string name="settings_sticky">Tetap</string>
+    <string name="settings_use_orientation">Kemudi dengan memiringkan HP</string>
+    <string name="settings_ok">OK</string>
+    <string name="settings_cancel">Batal</string>
+    <string name="select_device">(pilih perangkat)</string>
+
+    <string-array name="ports">
+        <item>-</item>
+        <item>A</item>
+        <item>B</item>
+        <item>C</item>
+        <item>D</item>
+    </string-array>
+</resources>

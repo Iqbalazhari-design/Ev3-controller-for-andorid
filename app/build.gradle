@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ev3remote.modern'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId 'com.ev3remote.modern'
+        minSdk 21          // Android 5.0
+        targetSdk 36       // Android 16
+        versionCode 1
+        versionName '2.0'
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Tanpa library tambahan: hanya Android SDK standar.
+dependencies {
+}
